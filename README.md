@@ -35,7 +35,7 @@ machine has no desktop browser); `render_screenshots.py` reproduces them.
 
 ## Tech
 
-Single-file HTML5 canvas game (`game/index.html`, ~600 lines), fixed-step
+Single-file HTML5 canvas game (`game/index.html`, ~6,500 lines), fixed-step
 120 Hz simulation, seeded deterministic course (identical for every
 pilot), WebAudio-synthesised sound, aurora + parallax clouds + particle
 effects, mobile letterboxing with touch steering. `main.ts` at the
