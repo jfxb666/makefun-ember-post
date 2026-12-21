@@ -30,6 +30,7 @@ has no desktop browser); `render_screenshots.py` reproduces them.
 
 ## Tech
 
-Single-file HTML5 canvas game (`game/index.html`, ~16 KB), WebAudio-synthesised
-sound, deterministic seeded world, localStorage best score. AI-assisted build;
-all art, names and sounds are original.
+Single-file HTML5 canvas game (`game/index.html`), WebAudio-synthesised
+sound, deterministic seeded world, localStorage best score. `main.ts` at the
+repository root is the TypeScript entrypoint documenting the game config and
+scoring surface. AI-assisted build; all art, names and sounds are original.
