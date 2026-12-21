@@ -35,10 +35,12 @@ machine has no desktop browser); `render_screenshots.py` reproduces them.
 
 ## Tech
 
-Single-file HTML5 canvas game (`game/index.html`, ~6,500 lines), fixed-step
+Single-file HTML5 canvas game (`game/index.html`, ~680 lines), fixed-step
 120 Hz simulation, seeded deterministic course (identical for every
-pilot), WebAudio-synthesised sound, aurora + parallax clouds + particle
-effects, mobile letterboxing with touch steering. `main.ts` at the
+pilot), WebAudio-synthesised sound (wind, pentatonic combo chimes, whale
+song), a sky palette that *is* the timer, aurora + shooting stars +
+parallax clouds, a whale whose constellation markings light up per
+rescued bird, mobile letterboxing with touch steering. `main.ts` at the
 repository root is the TypeScript entrypoint documenting the game config
 and scoring surface. AI-assisted build; all art, names and sounds are
 original.
