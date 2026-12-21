@@ -21,9 +21,9 @@ no dependencies — everything (art, sound, physics) is generated in code.
 
 ## Screenshots
 
-![Menu](screenshots/01-menu.png)
-![Flight](screenshots/02-flight.png)
-![Final approach](screenshots/03-final-approach.png)
+![Menu](screenshots/01-menu.svg)
+![Flight](screenshots/02-flight.svg)
+![Final approach](screenshots/03-final-approach.svg)
 
 Screenshots are rendered frames of the game's own scene (this build machine
 has no desktop browser); `render_screenshots.py` reproduces them.
