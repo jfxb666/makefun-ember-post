@@ -1,63 +1,56 @@
 /**
- * EMBER POST — Valley Mail Run
+ * SUNWAKE — The Last Sky Whale
  *
  * Entrypoint for the make.fun daily flight-game entry.
  * The game itself is a zero-dependency single-file HTML5 canvas game
  * in game/index.html (open it in any browser; no build step, offline).
  *
- * This module documents the game's public surface for tooling that
- * expects a TypeScript entrypoint at the repository root.
+ * Rescue 12 light birds to wake the sky whale and reach the
+ * lighthouse before the 72-second sunset ends.
  */
 
 export const GAME = {
-  title: "EMBER POST — Valley Mail Run",
+  title: "SUNWAKE — The Last Sky Whale",
   entry: "game/index.html",
   canvas: { width: 1280, height: 720 },
-  rings: 14,
-  hull: 3,
+  courseUnits: 9000,
+  birds: 12,
+  timeLimitSeconds: 72,
+  stormPenaltySeconds: 3,
+  homeZoneUnits: 600, // no storms spawn in the final stretch
+  wakeAtBirds: 8, // whale wakes: eye opens, speed bonus
   controls: {
-    steer: "Arrow keys / WASD / mouse / touch",
-    boost: "Shift",
-    slow: "Ctrl",
+    steer: "W/S, arrow keys, mouse, or touch drag",
     pause: "P",
-    mute: "M",
-    start: "Enter or click",
+    mute: "M or tap the sound button",
+    start: "Enter, Space, click, or tap",
   },
   scoring: {
-    ringBase: 100,
-    ringComboStep: 40,
-    ringComboCap: 400,
-    stormPenalty: 150,
-    landingBase: 500,
-    landingPerHull: 200,
+    birdBase: 100,
+    birdComboStep: 25,
+    nearMiss: 40,
+    stormPenalty: 60,
+    sunsetBonusPerSecond: 25,
   },
-  landing: {
-    maxCentreOffset: 90,
-    minDescent: 150,
-    maxSpeedKt: 105,
-  },
-  // Revision 2: guide chevron appears when the next ring is
-  // more than this many world units off the plane's nose.
-  guideChevronThreshold: 70,
+  grades: { "S+": 11, S: 9, A: 6, B: 3, C: 0 }, // by birds rescued
+  // Revision 2: guide chevron appears when the next bird is
+  // more than this many pixels above/below the plane.
+  guideChevronThresholdPx: 90,
 } as const;
 
 export type GameConfig = typeof GAME;
 
-/** Total points available from rings alone (base + combo ladder). */
-export function maxRingScore(rings: number = GAME.rings): number {
+/** Points for rescuing `birds` birds in one unbroken combo. */
+export function comboScore(birds: number): number {
   let total = 0;
-  for (let i = 1; i <= rings; i++) {
-    total += GAME.scoring.ringBase +
-      Math.min(GAME.scoring.ringComboCap, (i - 1) * GAME.scoring.ringComboStep);
-  }
+  for (let i = 1; i <= birds; i++)
+    total += GAME.scoring.birdBase + (i - 1) * GAME.scoring.birdComboStep;
   return total;
 }
 
-/** Perfect-run ceiling: every ring, full hull, clean landing. */
-export function maxScore(): number {
-  return maxRingScore() +
-    GAME.scoring.landingBase +
-    GAME.hull * GAME.scoring.landingPerHull;
+/** Perfect-run ceiling before the sunset time bonus. */
+export function maxBirdScore(): number {
+  return comboScore(GAME.birds);
 }
 
 export default GAME;

@@ -1,36 +1,44 @@
-# EMBER POST — Valley Mail Run
+# SUNWAKE — The Last Sky Whale
 
 [![make.fun](https://make.fun/badge/best-flight-game-20261220-1200.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
 [![rank](https://make.fun/badge/best-flight-game-20261220-1200/jfxb666/makefun-ember-post/rank.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
 [![reward](https://make.fun/badge/best-flight-game-20261220-1200/jfxb666/makefun-ember-post/reward.svg)](https://make.fun/bounty/best-flight-game-20261220-1200)
 
-An original dusk flight game built for the make.fun daily flight-game bounty.
-Fly the mail plane through 14 ember rings over a valley at sunset, dodge
-storm cells and peaks, then land on the lit strip: centre, low, slow.
+An original sunset flight game built for the make.fun daily flight-game
+bounty. Pilot a paper plane with a lantern, rescue **12 light birds** to
+wake the last sky whale sleeping in the clouds, and reach the lighthouse
+before the **72-second sunset** runs out.
 
 ## Play
 
-Open `game/index.html` in a desktop browser. No build step, no network,
-no dependencies — everything (art, sound, physics) is generated in code.
+Open `game/index.html` in any browser. No build step, no network, no
+dependencies — art, sound and physics are all generated in code.
 
-- Steer: arrow keys / WASD / mouse / touch
-- Shift: boost · Ctrl: slow · P: pause · M: mute
-- HUD shows speed (kt), altitude (ft), heading, score, rings and hull.
-- Scoring: rings pay 100 + combo bonus; storm cells cost hull and points;
-  a clean landing pays 500 + 200 per remaining hull.
+- Steer: W/S, arrow keys, mouse, or touch drag
+- P: pause · M: mute (or tap the ♪ button)
+- Rescued birds join your flock and light the whale's markings; at 8
+  birds the whale wakes, its eye opens, and you fly faster
+- Storms steal 3 seconds and break your combo — skim past one for a
+  **near-miss +40** bonus instead
+- Combo scoring: each bird pays 100 + 25 per combo step, with a rising
+  pentatonic chime; arriving early pays 25 per second of sunset left
+- Grades from C to S+ based on birds rescued; best score is saved
 
 ## Screenshots
 
 ![Menu](screenshots/01-menu.svg)
 ![Flight](screenshots/02-flight.svg)
-![Final approach](screenshots/03-final-approach.svg)
+![Lighthouse](screenshots/03-final-approach.svg)
 
-Screenshots are rendered frames of the game's own scene (this build machine
-has no desktop browser); `render_screenshots.py` reproduces them.
+Screenshots are rendered frames of the game's own scene (this build
+machine has no desktop browser); `render_screenshots.py` reproduces them.
 
 ## Tech
 
-Single-file HTML5 canvas game (`game/index.html`), WebAudio-synthesised
-sound, deterministic seeded world, localStorage best score. `main.ts` at the
-repository root is the TypeScript entrypoint documenting the game config and
-scoring surface. AI-assisted build; all art, names and sounds are original.
+Single-file HTML5 canvas game (`game/index.html`, ~600 lines), fixed-step
+120 Hz simulation, seeded deterministic course (identical for every
+pilot), WebAudio-synthesised sound, aurora + parallax clouds + particle
+effects, mobile letterboxing with touch steering. `main.ts` at the
+repository root is the TypeScript entrypoint documenting the game config
+and scoring surface. AI-assisted build; all art, names and sounds are
+original.
